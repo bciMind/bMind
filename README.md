@@ -3,3 +3,13 @@
 ![Lulu · Bibliotheca](assets/lulu-bibliotheca-q13.jpg)
 
 [License · Luna Non-Commons License v1.2](LICENSE.md)
+
+## LLuz3 graph-query POC
+
+LLuz3 runs three local MeTTa queries over 19 source-linked graph records. The observed result includes the Q224055 / P1269 match and source `wd-Q224055`, pinned revision `2581820456`, and four Wikipedia disambiguation links.
+
+This demonstrates local graph retrieval and source tracking. It does not infer concepts from arbitrary text or independently verify the claims.
+
+Run from the repository root: `python3 -m unittest discover -s lluz3/tests -v` and `./lluz3/poc/run_metta.sh`.
+
+Next: test selected inputs through OKCompressor DU3, verify exact restoration, then follow graph links while retaining source IDs. Nereids and LLM integration remain future work.
