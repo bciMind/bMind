@@ -8,13 +8,13 @@ LLuz3 convierte notas L3 de bMind en un borrador de diseño, semillas pequeñas 
 
 ## Ejecutar el POC
 
-Desde esta carpeta (`lluz3/`), esta línea valida los datos, regenera el archivo MeTTa y lo ejecuta si `metta-py` está disponible:
+Desde la raíz del repositorio bMind, esta línea valida las semillas, regenera el archivo MeTTa y muestra las tres consultas con etiquetas legibles:
 
 ```bash
-python3 -m unittest discover -s tests -v && python3 poc/export_graph_metta.py && if command -v metta-py >/dev/null 2>&1; then metta-py poc/graph_seed.metta; else echo 'Semillas validadas y MeTTa generado; falta metta-py para ejecutar las consultas.'; fi
+python3 -m unittest discover -s lluz3/tests -v && ./lluz3/poc/run_metta.sh
 ```
 
-La consulta usa solo los 19 registros locales de `seeds/grafo.jsonl`. No necesita ni lee los corpus descargados. El archivo y las tres consultas se describen en [`poc/README.md`](poc/README.md).
+Activa antes un entorno con Hyperon si `metta-py` no está en el `PATH`. La consulta usa solo los 19 registros locales de `lluz3/seeds/grafo.jsonl`; no lee los corpus descargados. El guion imprime los resultados sin las líneas vacías que produce la carga de átomos. Más detalles en [`poc/README.md`](poc/README.md).
 
 ## Semillas y corpus
 
@@ -33,7 +33,7 @@ En la descarga realizada el 31-12-2026, `lex` ocupó 37,41 MB y `gl` 137,98 MB. 
 - `bMind_lectura.md`: lectura razonada de las notas L3.
 - `spec/`: propuesta técnica, gramática y fuentes.
 - `seeds/`: ejemplos y referencias pequeñas, revisables a mano.
-- `poc/`: exportador de JSONL a MeTTa y consultas locales.
+- `poc/`: exportador de JSONL a MeTTa, lanzador con salida legible y consultas locales.
 - `tests/`: seis comprobaciones sobre esquema, procedencia y offsets Unicode.
 - `bmind_fetch.py` e `inspeccion_lex.py`: descarga opcional e inspección léxica.
 - `out/`: borradores PDF en castellano e inglés.
@@ -41,4 +41,4 @@ En la descarga realizada el 31-12-2026, `lex` ocupó 37,41 MB y `gl` 137,98 MB. 
 
 ## Estado
 
-Las seis pruebas de las semillas pasaron en la preparación del paquete. El intérprete MeTTa y las consultas deben marcarse como ejecutados solo después de disponer de `metta-py` y correrlo. Benchmark, decisiones de canon y publicación permanecen pendientes.
+Las seis pruebas de semillas pasaron y el intérprete MeTTa ejecutó las tres consultas en Hyperon 0.2.10 con Python 3.12. La conexión con DU3, Nereids o un LLM no está implementada; benchmark y decisiones de canon permanecen pendientes.

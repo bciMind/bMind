@@ -56,3 +56,12 @@ Una línea de ejemplo anotado conserva la frase original, el tramo y el destino:
 4. Si tienes Hyperon instalado, ejecuta `metta-py poc/graph_seed.metta`. La exportación es reproducible desde el JSONL; no edites a mano el `.metta` generado.
 
 Los perfiles `lex` y `gl` bajan ZIP de WordNet/OMW y volcados SQL comprimidos de Galipedia. Se guardan con `bmind_fetch.py --get --dest ...` en una carpeta de datos fuera del repositorio. La POC actual no carga esos corpus: el grafo consultado procede de `seeds/grafo.jsonl`.
+
+## Frontera propuesta con OKC / Nereids
+
+No añadas un SDK de OKC a esta POC. El primer puente puede ser un contrato de archivos y CLI: input original → DU3 estructural → salida con hash/recibo → consulta de enlaces del grafo por QID y `source`. Mantén DU3 como transformador reversible y el grafo como capa de relaciones y procedencia; no supongas que DU3 resuelve significado. Nereids o un LLM podrían consumir después la salida tipada, con las fuentes intactas.
+
+Ese adaptador y su round-trip todavía no existen. Antes de conectarlo, documenta el comando/API real de DU3 en OKCompressor core y prueba que decodificar reproduce exactamente el input. La demo actual prueba solo las reglas locales MeTTa sobre la semilla.
+
+## Edge / AGI experiment
+Roadmap idea: benchmark a 1B Luna model on a Pi-class SoC for memory, latency, and task quality. Treat “AGI soon” as speculation until measured. The OKC bridge stays file/CLI based: DU3 input and exact-restore receipt, followed by graph lookup that retains QID and source IDs; no OKC SDK is needed.
