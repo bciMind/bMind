@@ -1,0 +1,15 @@
+(* LLuz3 0.1 · fragmento propuesto. Texto UTF-8. Una sentencia por línea. *)
+document   = { statement, EOL } ;
+statement  = "let", name, "=", expr
+           | "ask", expr
+           | "propose", call ;
+expr       = string | natural | name | call ;
+call       = name, "(", [ expr, { ",", expr } ], ")" ;
+name       = letter, { letter | digit | "_" } ;
+letter     = "A" … "Z" | "a" … "z" ;
+digit      = "0" … "9" ;
+natural    = digit, { digit } ;
+string     = ? cadena de texto con escapes según RFC 8259 ? ;
+EOL        = ? LF o CRLF ? ;
+(* Espacios horizontales separan palabras y se ignoran fuera de las cadenas.
+   let, ask y propose son reservadas. Ninguna producción ejecuta código. *)

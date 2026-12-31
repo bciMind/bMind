@@ -1,0 +1,7 @@
+# bMind staging. Aprobar cada archivo nuevo antes de añadir su excepción.
+*
+!/.gitignore
+!/README.md
+!/LICENSE.md
+!/docs/
+!/docs/LICENSE.md

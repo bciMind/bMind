@@ -1,0 +1,19 @@
+{"kind": "wd_claim", "subject": "Q673661", "predicate": "P279", "object": "Q781413", "reference_count": 0, "source": "wd-Q673661"}
+{"kind": "wd_claim", "subject": "Q673661", "predicate": "P361", "object": "Q77468620", "reference_count": 0, "source": "wd-Q673661"}
+{"kind": "wd_claim", "subject": "Q673661", "predicate": "P366", "object": "Q170084", "reference_count": 0, "source": "wd-Q673661"}
+{"kind": "wd_claim", "subject": "Q673661", "predicate": "P1542", "object": "Q7048977", "reference_count": 0, "source": "wd-Q673661"}
+{"kind": "wd_claim", "subject": "Q673661", "predicate": "P1542", "object": "Q64920589", "reference_count": 0, "source": "wd-Q673661"}
+{"kind": "wd_sitelink", "subject": "Q673661", "predicate": "sitelink", "object": "eswiki:Abstracción (filosofía)", "source": "wd-Q673661"}
+{"kind": "wd_sitelink", "subject": "Q673661", "predicate": "sitelink", "object": "glwiki:Abstracción", "source": "wd-Q673661"}
+{"kind": "wd_sitelink", "subject": "Q673661", "predicate": "sitelink", "object": "enwiki:Abstraction", "source": "wd-Q673661"}
+{"kind": "wd_sitelink", "subject": "Q673661", "predicate": "sitelink", "object": "ptwiki:Abstração", "source": "wd-Q673661"}
+{"kind": "wd_claim", "subject": "Q224055", "predicate": "P279", "object": "Q2695280", "reference_count": 0, "source": "wd-Q224055"}
+{"kind": "wd_claim", "subject": "Q224055", "predicate": "P1269", "object": "Q21198", "reference_count": 0, "source": "wd-Q224055"}
+{"kind": "wd_claim", "subject": "Q224055", "predicate": "P1535", "object": "Q80993", "reference_count": 0, "source": "wd-Q224055"}
+{"kind": "wd_sitelink", "subject": "Q224055", "predicate": "sitelink", "object": "eswiki:Abstracción (informática)", "source": "wd-Q224055"}
+{"kind": "wd_sitelink", "subject": "Q224055", "predicate": "sitelink", "object": "ptwiki:Abstração (ciência da computação)", "source": "wd-Q224055"}
+{"kind": "wd_sitelink", "subject": "Q224055", "predicate": "sitelink", "object": "enwiki:Abstraction (computer science)", "source": "wd-Q224055"}
+{"kind": "wiki_link", "subject": "eswiki:Abstracción", "predicate": "links_to", "object": "eswiki:Abstracción (filosofía)", "source": "wp-es"}
+{"kind": "wiki_link", "subject": "eswiki:Abstracción", "predicate": "links_to", "object": "eswiki:Abstracción (informática)", "source": "wp-es"}
+{"kind": "wiki_link", "subject": "eswiki:Abstracción", "predicate": "links_to", "object": "eswiki:Abstracción (pintura)", "source": "wp-es"}
+{"kind": "wiki_link", "subject": "eswiki:Abstracción", "predicate": "links_to", "object": "eswiki:Abstracción (psicología)", "source": "wp-es"}

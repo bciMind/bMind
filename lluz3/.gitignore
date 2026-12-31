@@ -1,0 +1,14 @@
+# Local tooling and generated runtime state
+__pycache__/
+*.py[cod]
+.venv*/
+
+# Optional corpus downloads
+/data/
+/datasets/
+/cache/
+*.part
+
+# Intermediate document render
+/out/*.html
+/out/*.tmp

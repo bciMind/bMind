@@ -1,0 +1,6 @@
+{"id": "s1", "input": "truth - clown", "source": "L3 41–53", "type": "hypothesis", "probe": "TEN", "candidates": ["dogma", "solemnidad forzada"], "measured": false}
+{"id": "s2", "input": "truth + clown", "source": "L3 41–53", "type": "hypothesis", "probe": "FUS", "candidates": ["sátira", "otra lectura"], "measured": false}
+{"id": "s3", "input": "love - power", "source": "L3 41–53", "type": "hypothesis", "probe": "TEN", "candidates": ["vulnerabilidad", "otra lectura"], "measured": false}
+{"id": "s4", "input": "love + power", "source": "L3 288–380", "type": "hypothesis", "probe": "FUS", "candidates": ["devoción", "dominación", "vulnerabilidad"], "measured": false}
+{"id": "s5", "input": "marcos ⊗ {leira, prata, debate}", "source": "propuesta de taller", "type": "hypothesis", "probe": "DOM", "candidates": ["linde", "metal", "framing"], "measured": false}
+{"id": "s6", "input": "P-12 Feedback ≈ Q183635", "source": ["ao12", "wd-feedback"], "type": "unreviewed_alignment", "probe": "SEM", "candidates": ["solapamiento parcial", "sentidos distintos"], "measured": false}
