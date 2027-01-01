@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clock inside a letter · L-Model</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1925;color:#f6efdb;font:16px/1.53 system-ui,sans-serif;--a:#9ae3cf;--b:#ffb477;--dim:#b3c2ca;--line:#354956}
+main{width:min(1060px,94%);margin:0 auto;padding:24px 12px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font:12px monospace;letter-spacing:1.6px;color:var(--dim);padding:14px 0;border-bottom:1px solid var(--line)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(38px,6.1vw,76px);margin:32px 0 12px;letter-spacing:-.043em}
+h2{font-size:32px;margin:12px 0}
+p{margin:10px 0;color:var(--dim)}.sub{font-size:18px;max-width:740px}
+em,a,.a{color:var(--a)}.b{color:var(--b)}
+.grid{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:5%;margin:24px 0 18px}
+svg{width:100%;display:block}button{font:inherit;background:transparent;color:inherit;cursor:pointer;padding:7px 12px;border:1px solid #536775;border-radius:4px}button:hover,button[aria-pressed=true]{color:#102633;background:var(--a)}button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+.controls{display:flex;gap:7px;flex-wrap:wrap}#letters{margin:21px 0 12px;display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+#letters button{font:500 clamp(13px,1.8vw,21px)/1.8 'Noto Sans CJK SC',sans-serif;padding:0;border:none;border-bottom:2px solid transparent;border-radius:0}
+#letters button.pending{opacity:.42}#letters button.here{border-color:currentColor}#letters button:hover{color:#102633}
+label,.label,small{font:13px/1.45 monospace;color:var(--dim)}input{accent-color:var(--a);width:100%;cursor:pointer;margin:12px 0 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:12px}
+.stat{border-top:1px solid var(--line);padding-top:10px}.stat strong{font:clamp(16px,2.1vw,25px)/1.55 monospace;display:block}
+#story{color:var(--a);min-height:3.3em}article{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:6%}
+footer{border-top:1px solid var(--line);border-bottom:none;letter-spacing:0}
+@media(max-width:740px){.grid,article{display:block}svg{max-width:370px;margin:auto}main{padding:10px 6px}#letters{gap:1px}#letters button{font-size:4.3vw}.controls{margin-top:12px}.sub{font-size:16px}article>div+div{margin-top:24px}header{font-size:10px}}
+</style>
+<main><header><span class="a">L-MODEL &nbsp; / &nbsp; FIELD NOTE 01</span><span>THE ACROGURU &nbsp; · &nbsp; 01 JAN 2027</span></header>
+<h1>A clock inside <em>a letter</em></h1>
+<p class="sub">What comes after the thirty characters in Russell’s letter to Hume? Walk the clock one cut at a time. Watch the dot return to where it started.</p>
+<div class="grid"><div><svg id="dial" viewBox="-231 -231 462 462" role="img" aria-label="Residual positions on a 24-hour dial, midnight below and noon above"></svg></div>
+<section><div class="row"><span class="label">START IN UTC</span><div class="controls" id="start"><button data-m="1170">19:30</button><button data-m="450">07:30</button><button data-m="720">12:00</button></div></div>
+<div id="letters"></div>
+<div class="row"><small class="a">早 early · cost 1</small><small class="b">晚 late · cost 2</small></div>
+<p id="story" aria-live="polite"></p>
+<div class="row"><label for="n" id="readout"></label><div class="controls"><button id="back" aria-label="Previous cut">−</button><button id="next" aria-label="Next cut">+</button></div></div>
+<input type="range" min="0" max="32" value="30" id="n">
+<div class="controls" id="jump"><button data-i="0">Start</button><button data-i="8">8</button><button data-i="16">16</button><button data-i="30">30</button><button data-i="32">32</button></div>
+<div class="stats"><div class="stat"><small>TOTAL COST</small><strong id="cost"></strong></div><div class="stat"><small>INTERVAL WIDTH</small><strong id="width"></strong></div></div></section></div>
+<article><div><h2>One cut, two choices</h2><p>Divide a day at 1/φ ≈ 0.618. Keep the early part or the late part containing the meeting time. Stretch that part to a full day and repeat. The dot shows the meeting’s position <em>within the part you kept</em>. The actual appointment stays put.</p></div>
+<div><h2>The missing pair</h2><p>Start at 19:30. Cut 8 takes the dot to 07:30 and cut 16 brings it home. Read the two rows. The published prefix ends at cut 30. Our continuation is <span class="b">晚晚</span>. The two signs complete a second lap.</p></div></article>
+<footer><span>Independent reconstruction · integer branch decisions · rounded display</span><a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">Read the original exchange ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),phi=(1+Math.sqrt(5))/2,A='#9ae3cf',B='#ffb477';
+let minute=1170;
+function sign(a,b){if(b<0)return -sign(-a,-b);if(!b)return Math.sign(a);let u=2*a+b;return u>=0||5*b*b>u*u?1:-1}
+function states(m){
+ let a=m,b=0,cost=0,v=[];
+ for(let i=0;i<=32;i++){
+  const early=sign(a+1440,b-1440)<0;
+  v.push({a,b,cost,x:(a+b*phi)/1440,s:early?'早':'晚'});
+  [a,b]=early?[b,a+b]:[a+b,a+2*b-1440];cost+=early?1:2
+ }
+ return v
+}
+function pos(x,r){let t=2*Math.PI*x;return [-r*Math.sin(t),r*Math.cos(t)]}
+function line(a,b,c,w){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function circle(p,r,c){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>'}
+function label(p,t,size,c){return '<text text-anchor="middle" dominant-baseline="central" fill="'+c+'" font-family="monospace" font-size="'+size+'" x="'+p[0]+'" y="'+p[1]+'">'+t+'</text>'}
+function draw(){
+ const n=+$('n').value,v=states(minute),s=v[n],period=minute===720?2:16;
+ let h='<circle r="174" stroke="#435667" fill="none"/>';
+ for(let i=0;i<96;i++)h+=line(pos(i/96,179),pos(i/96,i%4?184:191),i%4?'#435667':'#b3c2ca',i%4?1:2);
+ for(let i=0;i<24;i+=3)h+=label(pos(i/24,209),String(i).padStart(2,'0'),14,'#c1d1da');
+ for(let i=0;i<period;i++)h+=line(pos(v[i].x,174),pos(v[i+1].x,174),i<n?'#54887f':'#293e4f',1.6);
+ for(let i=0;i<period;i++)h+=circle(pos(v[i].x,174),3.7,'#a1c8c0');
+ if(n)h+=line(pos(v[n-1].x,174),pos(s.x,174),B,2.4);
+ h+=circle(pos(s.x,174),11,'#172a39')+circle(pos(s.x,174),7,B)+circle([0,0],86,'#0d1925');
+ let t=Math.round(s.x*86400)%86400,stamp=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(j=>String(j).padStart(2,'0')).join(':');
+ h+=label([0,-31],'RESIDUAL',12,A)+label([0,0],stamp,27,'#f6efdb')+label([0,32],'CUT '+n,13,B);
+ $('dial').innerHTML=h;
+ $('readout').textContent='CUT '+n+' / 32';$('cost').textContent=s.cost;
+ let us=86400000000*phi**(-s.cost);
+ $('width').textContent=us>=1e6?(us/1e6).toFixed(3)+' s':us>=1e3?(us/1e3).toFixed(3)+' ms':us.toFixed(5)+' µs';
+ $('story').textContent=minute===1170&&n===30?'The letter stops here. Two more signs will close the second lap.':!n?'Start with the whole day.':n%period===0?'Exact return to the start. The next '+period+' signs will repeat.':n%16===8&&minute!==720?'Halfway round the cycle. The residual is exactly twelve hours from the start.':'The next cut keeps the '+(s.s==='早'?'early':'late')+' part of the interval.';
+ document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===minute));
+ document.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===n));
+ Array.from($('letters').children).forEach((el,i)=>{el.textContent=v[i].s;el.className=(v[i].s==='早'?'a':'b')+(i>=n?' pending':i===n-1?' here':'');el.setAttribute('aria-label','Cut '+(i+1)+' '+v[i].s)});
+}
+function go(i){$('n').value=i;draw()}
+for(let i=1;i<=32;i++){let b=document.createElement('button');b.onclick=()=>go(i);$('letters').append(b)}
+$('n').oninput=draw;$('back').onclick=()=>go(+$('n').value-1);$('next').onclick=()=>go(+$('n').value+1);
+document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>go(+el.dataset.i));
+document.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{minute=+el.dataset.m;draw()});draw()
+</script></html>

@@ -1,0 +1,19 @@
+# Public selection. Original notebooks, conversations, archives and outputs stay outside Git.
+/*
+!/.gitignore
+!/README.md
+!/L-Model.md
+!/clock.html
+!/clock-note.pdf
+!/clock.py
+!/test_clock.py
+!/phase-lab.ipynb
+!/figures/
+/figures/*
+!/figures/clock.png
+!/figures/parity.png
+!/figures/chaos_rnd_ordered.png
+!/figures/image_43.png
+!/figures/image_44.png
+!/figures/image_48.png
+!/figures/image_49.png
