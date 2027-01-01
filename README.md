@@ -29,3 +29,13 @@ A selected release of the L-Model work: phase experiments, a small early/late cl
 [![L-Model · early/late clock](L-Model/figures/clock.png)](L-Model/README.md)
 
 [Open the L-Model notes, clock and notebook →](L-Model/README.md)
+
+## L-Model · phase studies
+
+<p align="center">
+  <a href="L-Model/README.md"><img src="L-Model/figures/chaos_rnd_ordered.png" alt="Woven phase plot" width="32%"></a>
+  <a href="L-Model/README.md"><img src="L-Model/figures/parity.png" alt="Parity plot" width="32%"></a>
+  <a href="L-Model/README.md"><img src="L-Model/figures/clock.png" alt="Early and late clock" width="32%"></a>
+</p>
+
+[Notes, clock and notebook →](L-Model/README.md)
