@@ -47,3 +47,7 @@ A selected release of the L-Model work: phase experiments, a small early/late cl
 [xSynth 001](L-Model/xSynth/README.md) turns text and prime-modulated phases into a reproducible image. The generator and manifest record the parameters and checksums.
 
 Future exploration may connect this artistic work with steganography and OKCompressor. Those integrations are research ideas and have not yet been implemented.
+
+## Moonshine · Phobos BY3
+
+[Explore the byte predictor](Moonshine/Phobos-BY3/) · 199,160 parameters, a 1,833-byte receptive field and a local Rust/Burn training example.
