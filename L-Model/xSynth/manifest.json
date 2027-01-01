@@ -1,0 +1,118 @@
+{
+  "title": "xSynth 001 · Early / Late",
+  "algorithm": "xsynth-weave/1",
+  "parameters": {
+    "text": "早晚",
+    "L": "1.3699393432470717",
+    "epsilon_divisor": 10,
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97
+    ],
+    "pixels": 2048,
+    "samples": 24576,
+    "petals": 5,
+    "copper_offset_rad": 0.65,
+    "rings": [
+      {
+        "strands": 74,
+        "gain": 99,
+        "radius": [
+          0.543,
+          0.213,
+          0.125,
+          0.044,
+          0.042
+        ],
+        "harmonics": [
+          2,
+          3
+        ],
+        "harmonic_offset_rad": 1,
+        "angle_rad": [
+          0.207,
+          0.028
+        ],
+        "drift": 0.54,
+        "invert_radius": false
+      },
+      {
+        "strands": 34,
+        "gain": 23,
+        "radius": [
+          0.115,
+          0.055,
+          0.037,
+          0,
+          0.012
+        ],
+        "harmonics": [
+          1,
+          3
+        ],
+        "harmonic_offset_rad": 0,
+        "angle_rad": [
+          0.245,
+          0.01
+        ],
+        "drift": 0.5,
+        "invert_radius": true
+      }
+    ],
+    "background": [
+      3,
+      7,
+      19
+    ],
+    "cyan": [
+      0.029,
+      0.35,
+      0.37
+    ],
+    "copper": [
+      0.55,
+      0.16,
+      0.048
+    ]
+  },
+  "model": {
+    "mapping": "UTF-8, no normalization, cycle bytes b_i over primes. delta_i = 2*pi*b_i/256.",
+    "phases": "phi = (1+sqrt(5))/2, epsilon = 1/(epsilon_divisor*phi), t = 2*pi*k/samples",
+    "U": "mean_i cos(p_i*t + delta_i - pi - phi)",
+    "V": "mean_i sin(p_i*t + delta_i - pi - epsilon)",
+    "geometry": "s = j/(strands-1), h = 2*pi*s, d = +1 cyan or -1 copper, B = petals*t, W = B+d*L*(s-1/2)+copper_offset_rad*[d<0]",
+    "radius": "r0 + (-1)^invert_radius*r1*cos(W) + r2*cos(m2*B+d*h+harmonic_offset_rad) + r3*cos(m3*B-h) + ru*U",
+    "angle_rad": "a1*sin(W+d*h*drift) + av*V + t",
+    "semantics": "radius=[r0,r1,r2,r3,ru], harmonics=[m2,m3], angle_rad=[a1,av]. Clockwise from noon, radius in half-widths. All angle constants in radians.",
+    "raster": "Q24 turns, 16384-point sine table with linear interpolation, 1/256 px bilinear splats. Density = gain/64 per sample. RGB = 255-(255-background)*exp(-density_cyan*cyan-density_copper*copper), optical density quantized at 1/1024.",
+    "output": "RGB8 top to bottom, PNG filter 0, stored DEFLATE, no random state. Exact rounding defined by xsynth.py."
+  },
+  "sha256": {
+    "xsynth.py": "cdff7051dfbe711629698834cd07470238655d0ce1ca6afdd200a0b8c85d783a",
+    "RGB8": "54da429726d0291195e15e5329489a9794966f4f7331493703575664665898bd",
+    "weave.png": "474899197f5aedccf82dc78051778c8deff28024e09371ff151b963630a92730"
+  }
+}
