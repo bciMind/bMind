@@ -23,3 +23,9 @@ A selected release of the L-Model work: phase experiments, a small early/late cl
 - [Clock implementation](L-Model/clock.html)
 - [Illustrated note (PDF)](L-Model/clock-note.pdf)
 - [Phase notebook](L-Model/phase-lab.ipynb)
+
+## L-Model
+
+[![L-Model · early/late clock](L-Model/figures/clock.png)](L-Model/README.md)
+
+[Open the L-Model notes, clock and notebook →](L-Model/README.md)
