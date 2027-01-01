@@ -13,3 +13,13 @@ This demonstrates local graph retrieval and source tracking. It does not infer c
 Run from the repository root: `python3 -m unittest discover -s lluz3/tests -v` and `./lluz3/poc/run_metta.sh`.
 
 Next: test selected inputs through OKCompressor DU3, verify exact restoration, then follow graph links while retaining source IDs. Nereids and LLM integration remain future work.
+
+## L-Model · phase notes and clock
+
+A selected release of the L-Model work: phase experiments, a small early/late clock model, and a local notebook. The clock is an experimental encoding; it does not establish a connection to the Riemann hypothesis.
+
+- [Overview](L-Model/README.md)
+- [Research note](L-Model/L-Model.md)
+- [Clock implementation](L-Model/clock.html)
+- [Illustrated note (PDF)](L-Model/clock-note.pdf)
+- [Phase notebook](L-Model/phase-lab.ipynb)
