@@ -2,6 +2,8 @@
 
 An experimental causal predictor for raw bytes. Given a prefix, the model assigns probabilities to the next byte. This snapshot includes a training loop, weight checkpoints and a small diagnostic for inspecting hidden activations.
 
+**20K update** · 2.613470 BPB on 7,332 validation targets. [Results](RESULTS.md) · [Try the probe and read the first sample](EXAMPLES.md)
+
 ## Architecture
 
 | Stage | Channels | Kernel | Dilations | Receptive field in bytes |
