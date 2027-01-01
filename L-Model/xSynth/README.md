@@ -50,3 +50,9 @@ Para esta versión se diseñaron el paso de texto a fase, la geometría polar, e
 El texto se repite cíclicamente, así que, por ejemplo, A y AA producen el mismo dibujo. La huella verifica la reproducción del archivo. La imagen no identifica de forma unívoca el texto.
 
 Los coeficientes de la pieza y las ecuaciones están en el JSON. El redondeo exacto queda definido en xsynth.py.
+
+## Luna · text variant
+
+![xSynth · Luna](variants/Luna/weave.png)
+
+Generated with the text `Luna`. The [manifest](variants/Luna/manifest.json) records the parameters and checksums.
