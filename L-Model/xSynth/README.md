@@ -56,3 +56,9 @@ Los coeficientes de la pieza y las ecuaciones están en el JSON. El redondeo exa
 ![xSynth · Luna](variants/Luna/weave.png)
 
 Generated with the text `Luna`. The [manifest](variants/Luna/manifest.json) records the parameters and checksums.
+
+## 777 · Sofi wakes
+
+![xSynth 777 · first narrative paragraph](xSynth-777/weave.png)
+
+This image uses the SHA-256 fingerprint of the first narrative paragraph in *777 – Past Perfect* as its xSynth seed. The paragraph, seed, parameters, and output checksum are included in [the variant package](xSynth-777/README.txt).
