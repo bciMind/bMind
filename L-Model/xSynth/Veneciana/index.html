@@ -103,4 +103,10 @@ $('recover').onchange=async e=>{
 };
 $('jpg').onclick=()=>{if(!bytes())return;let chk=$('load');let old=chk.checked;chk.checked=false;draw();chk.checked=old;cv.toBlob(b=>save(b,'veneciana.jpg'),'image/jpeg',.86)};
 draw()
+
+// veneciana-autoplay
+document.addEventListener('click', e => {
+  if (!playing && !e.target.closest('button,input,select,label'))
+    $('listen').click();
+}, {once:true});
 </script></html>

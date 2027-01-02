@@ -47,3 +47,17 @@ A selected release of the L-Model work: phase experiments, a small early/late cl
 [xSynth 001](L-Model/xSynth/README.md) turns text and prime-modulated phases into a reproducible image. The generator and manifest record the parameters and checksums.
 
 Future exploration may connect this artistic work with steganography and OKCompressor. Those integrations are research ideas and have not yet been implemented.
+
+## Veneciana · xSynth
+
+[![Veneciana](L-Model/xSynth/Veneciana/Veneciana-mini.gif)](L-Model/xSynth/Veneciana/)
+
+A generative flower synthesizer with programmable seeds, adjustable
+petals, continuous audio playback and MIDI export.
+
+[Gallery](L-Model/xSynth/Veneciana/) ·
+[Download the interactive synthesizer](https://raw.githubusercontent.com/bciMind/bMind/main/L-Model/xSynth/Veneciana/index.html)
+
+Save the HTML locally, open it and click the flower to start the music.
+
+🎹 [Venecian Moon · Original MIDI sample](L-Model/xSynth/Veneciana/venecian-moon.mid)
