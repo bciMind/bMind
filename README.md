@@ -61,3 +61,7 @@ petals, continuous audio playback and MIDI export.
 Save the HTML locally, open it and click the flower to start the music.
 
 🎹 [Venecian Moon · Original MIDI sample](L-Model/xSynth/Veneciana/venecian-moon.mid)
+
+## Moonshine · Phobos BY3
+
+[Explore the byte predictor](Moonshine/Phobos-BY3/) · 199,160 parameters, a 1,833-byte receptive field and a local Rust/Burn training example.

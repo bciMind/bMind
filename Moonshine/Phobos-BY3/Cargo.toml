@@ -1,0 +1,11 @@
+[package]
+name = "by3-1833"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[features]
+gpu = ["burn/wgpu"]
+
+[dependencies]
+burn = {version = "=0.21.0", features = ["ndarray","autodiff"]}
